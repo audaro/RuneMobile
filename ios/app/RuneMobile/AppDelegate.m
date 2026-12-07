@@ -1,6 +1,5 @@
 #import "AppDelegate.h"
 #import "RMGameSettings.h"
-#import "ViewController.h"
 
 @implementation AppDelegate
 
@@ -12,12 +11,15 @@
     [[NSUserDefaults standardUserDefaults] registerDefaults:@{@"pinnedControls" : @[ @"screenshot" ]}];
     // RMGameSettings reads the phone's orientation when Auto is picked (applyOrientationToWindow:).
     [[UIDevice currentDevice] beginGeneratingDeviceOrientationNotifications];
-    self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
-    self.window.rootViewController = [[ViewController alloc] init];
-    [self.window makeKeyAndVisible];
-    // Screen: Auto turns the window with the phone by the motion sensor, once the app is in front.
-    [RMGameSettings followPhone];
+    // The window belongs to the scene now (SceneDelegate creates it from the window scene).
     return YES;
+}
+
+// The window belongs to the scene; this just names the scene configuration for new sessions.
+- (UISceneConfiguration *)application:(UIApplication *)application
+    configurationForConnectingSceneSession:(UISceneSession *)connectingSceneSession
+                                   options:(UISceneConnectionOptions *)options {
+    return [[UISceneConfiguration alloc] initWithName:@"Default Configuration" sessionRole:connectingSceneSession.role];
 }
 
 // Settings > Game settings > Screen: landscape, portrait, or Auto (either). The game resizes its canvas when the window

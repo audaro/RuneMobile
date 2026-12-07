@@ -7394,8 +7394,8 @@ static const CGFloat kHeatNoticeNarrow = 280; // the narrow card, its text wrapp
     self.debugPanel.hidden = YES;
 
     // Boot-progress overlay: cover the JVM-boot gap with a spinner instead of a bare near-black screen.
-    // 60.0s matches Android's SPLASH_TIMEOUT_MS failsafe so both platforms' bounds stay in lockstep. The
-    // onLaunch `if (self.launched) return;` guard above makes this one-shot per process.
+    // 60.0s matches Android's SPLASH_TIMEOUT_MS failsafe so both platforms' bounds stay in lockstep.
+    // One-shot per process (instance flag stops a double-tap; the process-level guard stops a relaunch).
     [self setupBootStatusOverlay];
     self.bootStatusDeadline = CACurrentMediaTime() + 60.0;
     self.bootStatusScrim.hidden = NO;
@@ -10870,7 +10870,7 @@ static const CFTimeInterval kSimConfirmTimeout = 15.0;
         // A native control anywhere in the window (a presented panel too), frontmost first, by its accessibility
         // label, or a segment of a segmented control by its title. A tap on one never reaches the game.
         // (Not self.view.window: a full-screen presentation takes this view out of the window.)
-        UIView *root = [UIApplication sharedApplication].delegate.window ?: self.view;
+        UIView *root = [RMGameSettings activeWindow] ?: self.view;
         NSMutableArray<UIView *> *todo = [NSMutableArray arrayWithObject:root];
         while (todo.count) {
             UIView *v = todo.lastObject;

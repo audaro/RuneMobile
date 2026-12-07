@@ -52,12 +52,15 @@ extern NSNotificationName const RMGameSettingsDidChangeNotification;
 /// The player tapped "Don't show again" on the hot-phone notice (default NO).
 + (BOOL)heatNoticeOff;
 + (void)setHeatNoticeOff:(BOOL)off;
+/// The app's key window, found through the connected scenes (the app delegate owns no window
+/// under the scene lifecycle). Nil before the first scene connects.
++ (nullable UIWindow *)activeWindow;
 /// The orientations the window may take under the setting.
 + (UIInterfaceOrientationMask)orientationMask;
 /// Turn `window` to the setting now. The game resizes its canvas when the window turns.
 + (void)applyOrientationToWindow:(UIWindow *)window;
-/// Under Auto, while the app is in front, read the motion sensor and turn the app delegate's window with the phone,
-/// Portrait Orientation Lock or not. The app delegate calls it once at launch; it then follows the setting and the
+/// Under Auto, while the app is in front, read the motion sensor and turn the scene's window with the phone,
+/// Portrait Orientation Lock or not. The scene delegate calls it once at launch; it then follows the setting and the
 /// app's coming and going by itself.
 + (void)followPhone;
 /// Where the screen lines go (the shell log). Set by the view controller.
