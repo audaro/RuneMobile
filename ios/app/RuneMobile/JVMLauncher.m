@@ -2226,6 +2226,11 @@ static void RMEnsureResizableDisplayMode(NSString *rlHome, JVMLogSink log) {
 }
 
 - (int)runProbesWithLog:(JVMLogSink)log {
+    // The JVM is process-wide; refuse a second JNI_CreateJavaVM in this process.
+    if (atomic_load(&gVM) != NULL) {
+        log(@"[jvm] VM already running (gVM set); refusing second JNI_CreateJavaVM");
+        return -20;
+    }
     NSString *javaHome = [JVMLauncher javaHome];
     if (!javaHome) { log(@"[jvm] FATAL: embedded jre not found in bundle"); return -10; }
     log([NSString stringWithFormat:@"[jvm] JAVA_HOME = %@", javaHome]);

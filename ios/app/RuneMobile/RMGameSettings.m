@@ -162,6 +162,22 @@ static const double kMotionHz = 10.0, kGravitySmoothing = 0.3, kTurnDwell = 0.4;
     [self changed];
 }
 
++ (nullable UIWindow *)activeWindow {
+    for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
+        if (![scene isKindOfClass:[UIWindowScene class]])
+            continue;
+        for (UIWindow *w in ((UIWindowScene *)scene).windows) {
+            if (w.isKeyWindow)
+                return w;
+        }
+    }
+    for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
+        if ([scene isKindOfClass:[UIWindowScene class]])
+            return ((UIWindowScene *)scene).windows.firstObject;
+    }
+    return nil;
+}
+
 + (UIInterfaceOrientationMask)orientationMask {
     if ([self autoRotate]) {
         if (sAutoMask)
@@ -170,7 +186,7 @@ static const double kMotionHz = 10.0, kGravitySmoothing = 0.3, kTurnDwell = 0.4;
         if (![self motion])
             return UIInterfaceOrientationMaskAllButUpsideDown;
         // Before the first reading: as the window stands, or the launch screen's landscape.
-        UIInterfaceOrientation o = [UIApplication sharedApplication].delegate.window.windowScene.interfaceOrientation;
+        UIInterfaceOrientation o = [self activeWindow].windowScene.interfaceOrientation;
         if (o == UIInterfaceOrientationPortrait || o == UIInterfaceOrientationLandscapeLeft ||
             o == UIInterfaceOrientationLandscapeRight)
             return (UIInterfaceOrientationMask)(1 << o);
@@ -331,7 +347,7 @@ static UIInterfaceOrientationMask maskForGravity(CMAcceleration g, UIInterfaceOr
                                               want == UIInterfaceOrientationMaskPortrait        ? @"portrait"
                                               : want == UIInterfaceOrientationMaskLandscapeLeft ? @"landscape-left"
                                                                                                 : @"landscape-right"]);
-    [self applyOrientationToWindow:[UIApplication sharedApplication].delegate.window];
+    [self applyOrientationToWindow:[self activeWindow]];
 }
 
 @end

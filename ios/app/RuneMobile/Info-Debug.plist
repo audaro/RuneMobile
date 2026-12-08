@@ -46,6 +46,27 @@
 	<!-- Landscape-only: the game renders full-screen in landscape (Phase 5). -->
 	<key>UIRequiresFullScreen</key>
 	<true/>
+
+	<!-- Scene lifecycle (iOS 13+): the window belongs to the scene (SceneDelegate), not the
+	     app delegate. Required for a 27.1-stamped build — without it UIKit traps at launch —
+	     and what lets the app take the full Duo display instead of the compat window. -->
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneConfigurationName</key>
+					<string>Default Configuration</string>
+					<key>UISceneDelegateClassName</key>
+					<string>SceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
